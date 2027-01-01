@@ -1,50 +1,50 @@
-# Juez virtual de C#
+# C# Online Judge
 
-API en .NET 11 + SQLite que compila un `.cs`, lo ejecuta aislado contra cada caso de prueba y compara su salida.
+A .NET 11 + SQLite API that compiles a `.cs` file, runs it in isolation against each test case and compares its output.
 
-Requisitos: Windows 10 o posterior, SDK de .NET 11 y `git` en el PATH. No necesita administrador.
+Requirements: Windows 10 or later, the .NET 11 SDK and `git` on the PATH. Administrator rights are not needed.
 
 ```powershell
 dotnet run --project src/Judge.Api      # http://localhost:5080
 dotnet test --solution CcJvNet.slnx
 ```
 
-## Uso
+## Usage
 
 ```bash
-curl -X POST localhost:5080/api/problem -H "Content-Type: application/json" -d '{"code":"789","name":"Doble"}'
-curl -X PUT  localhost:5080/api/problem/789 -H "Content-Type: application/json" -d '{"name":"El doble"}'
-curl -X POST localhost:5080/api/problem/789/io -F input=@entrada.txt -F output=@salida.txt
+curl -X POST localhost:5080/api/problem -H "Content-Type: application/json" -d '{"code":"789","name":"Double"}'
+curl -X PUT  localhost:5080/api/problem/789 -H "Content-Type: application/json" -d '{"name":"The double"}'
+curl -X POST localhost:5080/api/problem/789/io -F input=@input.txt -F output=@output.txt
 curl -X DELETE localhost:5080/api/problem/789/io/1
-curl -X POST localhost:5080/api/problem/evaluate -F code=789 -F file=@solucion.cs
+curl -X POST localhost:5080/api/problem/evaluate -F code=789 -F file=@solution.cs
 ```
 
-El programa lee de la entrada estándar y escribe en la salida estándar. La comparación ignora CRLF/LF,
-los espacios al final de línea y las líneas vacías al final.
+The program reads from standard input and writes to standard output. The comparison ignores CRLF/LF differences,
+trailing whitespace on each line and trailing blank lines.
 
-### Ejemplo listo para probar
+### Ready-to-run example
 
-`samples/judge.http` crea el problema 2027-1, sube los casos de `samples/2027-1/` y evalúa `solucion.cs`.
-El editor `.http` de Visual Studio no adjunta archivos; con la API en marcha y Node.js instalado, envíalo desde la terminal:
+`samples/judge.http` creates problem 2027-1, uploads the cases in `samples/2027-1/` and evaluates `solucion.cs`.
+Visual Studio's `.http` editor does not attach files; with the API running and Node.js installed, send it from the terminal:
 
 ```powershell
 cd samples
 npx httpyac send judge.http --all
 ```
 
-También funciona en VS Code con la extensión httpYac. Los `.in`/`.out` se envían con nombre `.txt`, la única
-extensión que acepta la API. Repetir la subida agrega casos nuevos; no reemplaza los existentes.
+It also works in VS Code with the httpYac extension. The `.in`/`.out` files are sent with a `.txt` name, the only
+extension the API accepts. Repeating the upload adds new cases; it does not replace the existing ones.
 
-## Configuración
+## Configuration
 
-Sección `Judge` de `src/Judge.Api/appsettings.json`: rutas, tiempo (incluye el arranque de .NET), memoria,
-tamaño de salida y ejecuciones simultáneas. Del límite de memoria, .NET reserva una parte: el heap
-administrado dispone de un 75 %.
+The `Judge` section of `src/Judge.Api/appsettings.json` sets paths, time limit (includes .NET startup), memory,
+output size and concurrent runs. .NET reserves part of the memory limit: the managed heap
+gets 75% of it.
 
-## Aislamiento
+## Isolation
 
-Cada caso corre en un proceso propio dentro de un AppContainer de Windows y un Job Object: sin red, sin
-procesos hijos y con escritura solo en su carpeta temporal (`runs/{id}`), que se borra al terminar. Puede leer
-esa carpeta y los archivos de sistema y de programas que Windows expone a todo AppContainer, necesarios para arrancar .NET.
+Each case runs in its own process inside a Windows AppContainer and a Job Object: no network, no
+child processes, and write access only to its temporary folder (`runs/{id}`), which is deleted when it finishes. It can read
+that folder and the system and program files that Windows exposes to every AppContainer, which are needed to start .NET.
 
-La API no tiene autenticación y el diff revela la salida esperada: no conviene exponerla tal cual a Internet.
+The API has no authentication and the diff reveals the expected output, so it should not be exposed to the Internet as is.
