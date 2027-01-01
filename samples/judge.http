@@ -1,0 +1,103 @@
+@host = http://localhost:5080
+@code = 2027-1
+
+# The case and evaluation requests attach files: send them with httpYac, not Visual Studio (see README).
+
+### Create the problem (201; 409 if it already exists)
+POST {{host}}/api/problem
+Content-Type: application/json
+
+{
+  "code": "{{code}}",
+  "name": "suma de dos numeros"
+}
+
+### Update the problem name (200)
+PUT {{host}}/api/problem/{{code}}
+Content-Type: application/json
+
+{
+  "name": "Suma de dos numeros"
+}
+
+### Add case 1 (201)
+POST {{host}}/api/problem/{{code}}/io
+Content-Type: multipart/form-data; boundary=JudgeBoundary
+
+--JudgeBoundary
+Content-Disposition: form-data; name="input"; filename="2027-1_1.txt"
+Content-Type: text/plain
+
+< ./2027-1/2027-1_1.in
+--JudgeBoundary
+Content-Disposition: form-data; name="output"; filename="2027-1_1.txt"
+Content-Type: text/plain
+
+< ./2027-1/2027-1_1.out
+--JudgeBoundary--
+
+### Add case 2 (201)
+POST {{host}}/api/problem/{{code}}/io
+Content-Type: multipart/form-data; boundary=JudgeBoundary
+
+--JudgeBoundary
+Content-Disposition: form-data; name="input"; filename="2027-1_2.txt"
+Content-Type: text/plain
+
+< ./2027-1/2027-1_2.in
+--JudgeBoundary
+Content-Disposition: form-data; name="output"; filename="2027-1_2.txt"
+Content-Type: text/plain
+
+< ./2027-1/2027-1_2.out
+--JudgeBoundary--
+
+### Add case 3 (201)
+POST {{host}}/api/problem/{{code}}/io
+Content-Type: multipart/form-data; boundary=JudgeBoundary
+
+--JudgeBoundary
+Content-Disposition: form-data; name="input"; filename="2027-1_3.txt"
+Content-Type: text/plain
+
+< ./2027-1/2027-1_3.in
+--JudgeBoundary
+Content-Disposition: form-data; name="output"; filename="2027-1_3.txt"
+Content-Type: text/plain
+
+< ./2027-1/2027-1_3.out
+--JudgeBoundary--
+
+### Add case 4 (201)
+POST {{host}}/api/problem/{{code}}/io
+Content-Type: multipart/form-data; boundary=JudgeBoundary
+
+--JudgeBoundary
+Content-Disposition: form-data; name="input"; filename="2027-1_4.txt"
+Content-Type: text/plain
+
+< ./2027-1/2027-1_4.in
+--JudgeBoundary
+Content-Disposition: form-data; name="output"; filename="2027-1_4.txt"
+Content-Type: text/plain
+
+< ./2027-1/2027-1_4.out
+--JudgeBoundary--
+
+### Evaluate the solution (200, "pass": true)
+POST {{host}}/api/problem/evaluate
+Content-Type: multipart/form-data; boundary=JudgeBoundary
+
+--JudgeBoundary
+Content-Disposition: form-data; name="code"
+
+{{code}}
+--JudgeBoundary
+Content-Disposition: form-data; name="file"; filename="solucion.cs"
+Content-Type: text/plain
+
+< ./2027-1/solucion.cs
+--JudgeBoundary--
+
+### Delete case 4 (204; 404 if it does not exist)
+DELETE {{host}}/api/problem/{{code}}/io/4

@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/samples/">
+    <File Path="samples/judge.http" />
+  </Folder>
+  <Folder Name="/samples/2027-1/">
+    <File Path="samples/2027-1/2027-1_1.in" />
+    <File Path="samples/2027-1/2027-1_1.out" />
+    <File Path="samples/2027-1/2027-1_2.in" />
+    <File Path="samples/2027-1/2027-1_2.out" />
+    <File Path="samples/2027-1/2027-1_3.in" />
+    <File Path="samples/2027-1/2027-1_3.out" />
+    <File Path="samples/2027-1/2027-1_4.in" />
+    <File Path="samples/2027-1/2027-1_4.out" />
+    <File Path="samples/2027-1/solucion.cs" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Judge.Api/Judge.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Judge.Tests/Judge.Tests.csproj" />
+  </Folder>
+</Solution>

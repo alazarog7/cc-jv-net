@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Judge.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:55081;http://localhost:55082"
+    }
+  }
+}
